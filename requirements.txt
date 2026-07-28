@@ -1,0 +1,9 @@
+Flask==3.0.3
+gunicorn==22.0.0
+boto3==1.34.162
+botocore==1.34.162
+requests==2.32.3
+SQLAlchemy==2.0.32
+Flask-Login==0.6.3
+psycopg[binary]==3.2.3
+

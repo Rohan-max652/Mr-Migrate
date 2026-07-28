@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Mr. Migrate</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+
+  <body class="landing-theme">
+    <!-- LANDING VIEW -->
+    <div id="landing-view" class="landing">
+      <header class="landing-header">
+        <div class="landing-topbar">
+          <div class="brand">
+            <div class="brand-mark">M</div>
+            <div class="brand-text">
+              <div class="brand-title">Mr. Migrate</div>
+              <div class="brand-subtitle">Azure Blob → AWS S3 migration made simple.</div>
+            </div>
+          </div>
+          <div class="top-actions">
+            <a class="toplink" href="#how">How it works</a>
+            <a class="toplink" href="#features">Features</a>
+            <button id="btn-get-started-top" class="btn-primary">Get Started</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="landing-main">
+        <section class="hero">
+          <div class="hero-left">
+            <div class="hero-badge">No login required • Auth saved in your browser</div>
+            <h1 class="hero-title">
+              Transfer files from <span>Azure Blob</span> to <span>AWS S3</span> using a clean UI.
+            </h1>
+            <p class="hero-desc">
+              Paste SAS URL, verify AWS, browse buckets and folders like a file manager, create buckets/folders,
+              and transfer with progress — built for non-technical users too.
+            </p>
+
+            <div class="hero-points">
+              <div class="point">✅ No login required</div>
+              <div class="point">✅ AWS authentication saved locally in your browser</div>
+              <div class="point">✅ File manager style S3 browsing</div>
+              <div class="point">✅ Create bucket / folder and transfer easily</div>
+            </div>
+
+            <div class="hero-cta">
+              <button id="btn-get-started" class="btn-primary btn-lg">Get Started</button>
+              <div class="cta-note">
+                Security note: AWS credentials are stored only on your device in your browser storage.
+                You can clear them anytime.
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <div class="hero-card">
+              <div class="hero-card-title">3-Step Flow</div>
+              <div class="hero-card-steps">
+                <div class="hc-step">
+                  <div class="hc-num">1</div>
+                  <div class="hc-text">
+                    <div class="hc-heading">Azure SAS URL</div>
+                    <div class="hc-sub">Paste the generated blob SAS URL</div>
+                  </div>
+                </div>
+                <div class="hc-step">
+                  <div class="hc-num">2</div>
+                  <div class="hc-text">
+                    <div class="hc-heading">AWS Credentials</div>
+                    <div class="hc-sub">Access Key + Secret + Region</div>
+                  </div>
+                </div>
+                <div class="hc-step">
+                  <div class="hc-num">3</div>
+                  <div class="hc-text">
+                    <div class="hc-heading">Browse & Transfer</div>
+                    <div class="hc-sub">Buckets, folders, file transfer</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hero-card-footer">
+                Includes a guided demo tour (Next/Skip) inside the dashboard.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2 class="section-title">Features</h2>
+          <div class="grid">
+            <div class="feature">
+              <div class="feature-title">No login required</div>
+              <div class="feature-desc">Start instantly. No account setup.</div>
+            </div>
+            <div class="feature">
+              <div class="feature-title">Browser-saved AWS auth</div>
+              <div class="feature-desc">AWS credentials are saved locally so you don’t repeat every time.</div>
+            </div>
+            <div class="feature">
+              <div class="feature-title">Bucket & folder creation</div>
+              <div class="feature-desc">Create new buckets/folders directly from the tool.</div>
+            </div>
+            <div class="feature">
+              <div class="feature-title">File manager UX</div>
+              <div class="feature-desc">Navigate folders like Windows Explorer.</div>
+            </div>
+            <div class="feature">
+              <div class="feature-title">Transfer progress</div>
+              <div class="feature-desc">Transfer shows a clear progress bar during upload.</div>
+            </div>
+            <div class="feature">
+              <div class="feature-title">Guided demo tour</div>
+              <div class="feature-desc">On each page: Next/Skip explains the UI step-by-step.</div>
+            </div>
+          </div>
+        </section>
+
+        <section id="how" class="section">
+          <h2 class="section-title">How it works</h2>
+          <div class="how">
+            <div class="how-step">
+              <div class="how-num">1</div>
+              <div class="how-text">
+                <div class="how-heading">Paste Azure SAS URL</div>
+                <div class="how-desc">Use the SAS URL of the file you want to move.</div>
+              </div>
+            </div>
+            <div class="how-step">
+              <div class="how-num">2</div>
+              <div class="how-text">
+                <div class="how-heading">Verify AWS credentials</div>
+                <div class="how-desc">Enter keys + region, then load buckets.</div>
+              </div>
+            </div>
+            <div class="how-step">
+              <div class="how-num">3</div>
+              <div class="how-text">
+                <div class="how-heading">Browse & transfer</div>
+                <div class="how-desc">Select bucket/folder and transfer.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="center-cta">
+            <button id="btn-get-started-bottom" class="btn-primary btn-lg">Get Started</button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="landing-footer">Made with ❤️ from Rohan.</footer>
+    </div>
+
+    <!-- APP VIEW -->
+    <div id="app-view" class="app hidden">
+      <div class="app-bg"></div>
+
+      <header class="appbar glass">
+        <div class="appbar-left">
+          <div class="appbar-title">Mr. Migrate</div>
+          <div class="appbar-subtitle">No login required • Credentials saved locally in your browser</div>
+        </div>
+        <div class="appbar-right">
+          <button id="btn-refresh" class="btn-ghost">↻ Refresh</button>
+          <button id="btn-clear-auth" class="btn-outline">Clear Saved Auth</button>
+          <button id="btn-back-landing" class="btn-ghost">Back to Home</button>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <div class="steps glass">
+          <div id="step-indicator-1" class="step active">1. Azure SAS</div>
+          <div id="step-indicator-2" class="step">2. AWS Credentials</div>
+          <div id="step-indicator-3" class="step">3. S3 Browser & Transfer</div>
+        </div>
+
+        <div id="alert-error" class="alert alert-error hidden"></div>
+        <div id="alert-success" class="alert alert-success hidden"></div>
+
+        <!-- Step 1 -->
+        <section id="step-1" class="card glass">
+          <h2>Azure Blob SAS URL</h2>
+          <p class="muted">Paste the SAS URL of the Azure Blob file you want to transfer.</p>
+
+          <label class="field">
+            <span>Azure Blob SAS URL</span>
+            <textarea id="azure-sas-input" placeholder="Paste your Azure Blob SAS URL here"></textarea>
+          </label>
+
+          <div class="actions">
+            <button id="btn-to-step-2" class="btn-primary">Next</button>
+          </div>
+        </section>
+
+        <!-- Step 2 -->
+        <section id="step-2" class="card glass hidden">
+          <h2>AWS Credentials</h2>
+          <p class="muted">
+            This tool cannot work without AWS credentials. Credentials are saved locally in your browser.
+          </p>
+
+          <div class="two-col">
+            <label class="field">
+              <span>AWS Access Key ID</span>
+              <input type="text" id="aws-access-key" placeholder="AKIA..." />
+            </label>
+
+            <label class="field">
+              <span>AWS Region</span>
+              <input type="text" id="aws-region" placeholder="e.g., eu-north-1" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>AWS Secret Access Key</span>
+            <input type="password" id="aws-secret-key" placeholder="Secret key" />
+          </label>
+
+          <div class="actions">
+            <button id="btn-back-to-1" class="btn-outline">Back</button>
+            <button id="btn-connect-aws" class="btn-primary">Verify & Load Buckets</button>
+          </div>
+        </section>
+
+        <!-- Step 3 -->
+        <section id="step-3" class="layout hidden">
+          <!-- Buckets -->
+          <div class="panel glass">
+            <div class="panel-head">
+              <h2>Buckets</h2>
+              <div class="panel-sub">Create a new bucket or select one to browse</div>
+            </div>
+
+            <div class="field-inline">
+              <input type="text" id="new-bucket-name" placeholder="New bucket name" />
+              <button id="btn-create-bucket" class="btn-primary">Create</button>
+            </div>
+
+            <div id="bucket-list" class="bucket-list">
+              <p class="muted">No buckets loaded yet.</p>
+            </div>
+          </div>
+
+          <!-- File Manager -->
+          <div class="panel glass">
+            <div class="panel-head row-between">
+              <div>
+                <h2>S3 File Manager</h2>
+                <div id="path-indicator" class="panel-sub">Path: /</div>
+              </div>
+              <div class="mini-tools">
+                <input id="objects-search" class="mini-input" placeholder="Search files/folders..." />
+                <select id="objects-sort" class="mini-select">
+                  <option value="name_asc">Name (A→Z)</option>
+                  <option value="name_desc">Name (Z→A)</option>
+                  <option value="size_desc">Size (High→Low)</option>
+                  <option value="size_asc">Size (Low→High)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-inline">
+              <input type="text" id="new-folder-name" placeholder="New folder name" />
+              <button id="btn-create-folder" class="btn-outline">Create Folder</button>
+            </div>
+
+            <div class="objects-table glass-inset">
+              <div class="objects-header objects-cols-2">
+                <span>Name</span>
+                <span class="right">Size (MB)</span>
+              </div>
+              <div id="objects-body" class="objects-body">
+                <p class="muted">Select a bucket to view its contents.</p>
+              </div>
+            </div>
+
+            <div class="transfer-card glass-inset">
+              <h3>Transfer from Azure Blob</h3>
+
+              <p class="small">
+                <strong>Source:</strong>
+                <code id="sas-preview" class="sas-preview">Not provided (go back to Step 1)</code>
+              </p>
+
+              <label class="field">
+                <span>Destination file name</span>
+                <input type="text" id="destination-key" placeholder="e.g., Ignite_Attendees.csv" />
+                <div class="hint">If you are inside a folder, the file uploads into that folder automatically.</div>
+              </label>
+
+              <div class="actions">
+                <button id="btn-back-to-2" class="btn-outline">Back</button>
+                <button id="btn-transfer" class="btn-primary">Transfer</button>
+              </div>
+
+              <div id="progress-container" class="progress hidden">
+                <div class="progress-bar-wrapper">
+                  <div id="progress-bar" class="progress-bar"></div>
+                </div>
+                <span id="progress-text" class="progress-text">Preparing transfer...</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">Made with ❤️ from Rohan.</footer>
+
+      <!-- Guided Demo Box -->
+      <div id="demo-box" class="demo-box hidden glass">
+        <div class="demo-title">Quick Demo</div>
+        <div id="demo-text" class="demo-text"></div>
+        <div class="demo-actions">
+          <button id="demo-skip" class="btn-ghost">Skip</button>
+          <button id="demo-next" class="btn-primary">Next</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>

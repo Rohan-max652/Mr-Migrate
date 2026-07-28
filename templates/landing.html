@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card glass landing-hero">
+  <div class="hero-left">
+    <div class="hero-badge">Professional migration dashboard • History • Analytics</div>
+    <h1 class="hero-title">Move Azure Blob files to AWS S3 with confidence.</h1>
+    <p class="hero-desc">
+      Mr. Migrate provides secure migration, bucket/folder management, migration history, and analytics — all in one place.
+    </p>
+
+    <div class="hero-points">
+      <div class="point">✅ Login/Signup</div>
+      <div class="point">✅ Migration history stored in database</div>
+      <div class="point">✅ Analytics dashboard (daily/monthly/yearly)</div>
+      <div class="point">✅ File manager style S3 browsing</div>
+    </div>
+
+    <div class="hero-cta">
+      <a class="btn-primary btn-lg" href="{{ url_for('login') }}">Login</a>
+      <a class="btn-outline btn-lg" href="{{ url_for('signup') }}">Sign up</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-card glass-inset">
+      <div class="hero-card-title">What you get</div>
+      <ul class="cleanlist">
+        <li>Dashboard + charts</li>
+        <li>Migration history + statuses</li>
+        <li>Create bucket/folder</li>
+        <li>Transfer progress</li>
+        <li>User info page</li>
+      </ul>
+    </div>
+  </div>
+</section>
+{% endblock %}

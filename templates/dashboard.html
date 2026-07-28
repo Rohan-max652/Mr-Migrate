@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block head %}
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="dash-grid">
+  <section class="panel glass">
+    <div class="panel-head row-between">
+      <div>
+        <h2>Dashboard</h2>
+        <div class="panel-sub">Analytics and migration overview</div>
+      </div>
+      <div class="dash-actions">
+        <a class="btn-primary" href="{{ url_for('migrate_page') }}">Start Migration</a>
+        <a class="btn-outline" href="{{ url_for('account') }}">User Info</a>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi glass-inset">
+        <div class="kpi-label">Migrated (Last 24h)</div>
+        <div class="kpi-value" id="kpi-24h">—</div>
+      </div>
+      <div class="kpi glass-inset">
+        <div class="kpi-label">Migrated (Last 30d)</div>
+        <div class="kpi-value" id="kpi-30d">—</div>
+      </div>
+      <div class="kpi glass-inset">
+        <div class="kpi-label">Migrated (Last 365d)</div>
+        <div class="kpi-value" id="kpi-365d">—</div>
+      </div>
+      <div class="kpi glass-inset">
+        <div class="kpi-label">Migrated (All-time)</div>
+        <div class="kpi-value" id="kpi-total">—</div>
+      </div>
+    </div>
+
+    <div class="chart-wrap glass-inset">
+      <div class="row-between">
+        <div>
+          <div class="chart-title">Migration Volume (GB)</div>
+          <div class="chart-sub">Last 30 days</div>
+        </div>
+        <select id="chart-days" class="mini-select">
+          <option value="30" selected>30 days</option>
+          <option value="90">90 days</option>
+          <option value="180">180 days</option>
+          <option value="365">365 days</option>
+        </select>
+      </div>
+
+      <canvas id="migrateChart" height="90"></canvas>
+    </div>
+  </section>
+
+  <section class="panel glass">
+    <div class="panel-head row-between">
+      <div>
+        <h2>Migration History</h2>
+        <div class="panel-sub">Your most recent transfers</div>
+      </div>
+      <button id="btn-refresh-history" class="btn-ghost">↻ Refresh</button>
+    </div>
+
+    <div class="history-table glass-inset">
+      <div class="history-header">
+        <span>Date</span>
+        <span>Status</span>
+        <span>GB</span>
+        <span>Destination</span>
+        <span>Source</span>
+      </div>
+      <div id="history-body" class="history-body">
+        <div class="muted">Loading…</div>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+{% endblock %}

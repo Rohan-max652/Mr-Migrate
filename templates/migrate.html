@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel glass">
+  <div class="panel-head row-between">
+    <div>
+      <h2>Migrate</h2>
+      <div class="panel-sub">Azure SAS → S3 (buckets, folders, transfer)</div>
+    </div>
+    <a class="btn-ghost" href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+  </div>
+
+  <div class="steps glass">
+    <div id="step-indicator-1" class="step active">1. Azure SAS</div>
+    <div id="step-indicator-2" class="step">2. AWS Credentials</div>
+    <div id="step-indicator-3" class="step">3. S3 Browser & Transfer</div>
+  </div>
+
+  <div id="alert-error" class="alert alert-error hidden"></div>
+  <div id="alert-success" class="alert alert-success hidden"></div>
+
+  <section id="step-1" class="card glass-inset">
+    <h3>Azure Blob SAS URL</h3>
+    <p class="muted">Paste the SAS URL of the Azure Blob file you want to transfer.</p>
+
+    <label class="field">
+      <span>Azure Blob SAS URL</span>
+      <textarea id="azure-sas-input" placeholder="Paste your Azure Blob SAS URL here"></textarea>
+    </label>
+
+    <div class="actions">
+      <button id="btn-to-step-2" class="btn-primary">Next</button>
+    </div>
+  </section>
+
+  <section id="step-2" class="card glass-inset hidden">
+    <h3>AWS Credentials</h3>
+    <p class="muted">Credentials are saved locally in your browser (per device).</p>
+
+    <div class="two-col">
+      <label class="field">
+        <span>AWS Access Key ID</span>
+        <input type="text" id="aws-access-key" placeholder="AKIA..." />
+      </label>
+
+      <label class="field">
+        <span>AWS Region</span>
+        <input type="text" id="aws-region" placeholder="e.g., eu-north-1" />
+      </label>
+    </div>
+
+    <label class="field">
+      <span>AWS Secret Access Key</span>
+      <input type="password" id="aws-secret-key" placeholder="Secret key" />
+    </label>
+
+    <div class="actions">
+      <button id="btn-back-to-1" class="btn-outline">Back</button>
+      <button id="btn-connect-aws" class="btn-primary">Verify & Load Buckets</button>
+    </div>
+  </section>
+
+  <section id="step-3" class="layout hidden">
+    <div class="panel glass-inset">
+      <div class="panel-head">
+        <h3>Buckets</h3>
+        <div class="panel-sub">Create a new bucket or select one to browse</div>
+      </div>
+
+      <div class="field-inline">
+        <input type="text" id="new-bucket-name" placeholder="New bucket name" />
+        <button id="btn-create-bucket" class="btn-primary">Create</button>
+      </div>
+
+      <div id="bucket-list" class="bucket-list">
+        <p class="muted">No buckets loaded yet.</p>
+      </div>
+
+      <div class="actions">
+        <button id="btn-clear-auth" class="btn-outline">Clear Saved AWS (Browser)</button>
+      </div>
+    </div>
+
+    <div class="panel glass-inset">
+      <div class="panel-head row-between">
+        <div>
+          <h3>S3 File Manager</h3>
+          <div id="path-indicator" class="panel-sub">Path: /</div>
+        </div>
+        <div class="mini-tools">
+          <input id="objects-search" class="mini-input" placeholder="Search..." />
+          <select id="objects-sort" class="mini-select">
+            <option value="name_asc">Name (A→Z)</option>
+            <option value="name_desc">Name (Z→A)</option>
+            <option value="size_desc">Size (High→Low)</option>
+            <option value="size_asc">Size (Low→High)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-inline">
+        <input type="text" id="new-folder-name" placeholder="New folder name" />
+        <button id="btn-create-folder" class="btn-outline">Create Folder</button>
+      </div>
+
+      <div class="objects-table glass-inset">
+        <div class="objects-header">
+          <span>Name</span>
+          <span class="right">Size (MB)</span>
+        </div>
+        <div id="objects-body" class="objects-body">
+          <p class="muted">Select a bucket to view its contents.</p>
+        </div>
+      </div>
+
+      <div class="transfer-card glass-inset">
+        <h3>Transfer from Azure Blob</h3>
+
+        <p class="small">
+          <strong>Source:</strong>
+          <code id="sas-preview" class="sas-preview">Not provided (go back to Step 1)</code>
+        </p>
+
+        <label class="field">
+          <span>Destination file name</span>
+          <input type="text" id="destination-key" placeholder="e.g., Ignite_Attendees.csv" />
+          <div class="hint">If you are inside a folder, it uploads into that folder automatically.</div>
+        </label>
+
+        <div class="actions">
+          <button id="btn-back-to-2" class="btn-outline">Back</button>
+          <button id="btn-transfer" class="btn-primary">Transfer</button>
+        </div>
+
+        <div id="progress-container" class="progress hidden">
+          <div class="progress-bar-wrapper">
+            <div id="progress-bar" class="progress-bar"></div>
+          </div>
+          <span id="progress-text" class="progress-text">Preparing transfer...</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='migrate.js') }}"></script>
+{% endblock %}
